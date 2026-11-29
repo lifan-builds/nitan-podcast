@@ -648,7 +648,7 @@
             area.style.opacity = "0";
             document.body.append(area);
             area.select();
-            try { document.execCommand("copy"); } catch {}
+            if (!document.execCommand("copy")) console.warn("Copy fallback failed");
             area.remove();
           }
         });
@@ -722,7 +722,7 @@
             for (const other of allPlayers) {
               if (other !== player && !other.paused) other.pause();
             }
-            try { player.currentTime = sec; } catch {}
+            player.currentTime = sec;
             player.playbackRate = currentRate;
             const total = Number.isFinite(player.duration) && player.duration > 0 ? player.duration : fallbackDuration;
             timecode.textContent = `${formatTimecode(sec)} / ${formatTimecode(total)}`;

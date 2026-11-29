@@ -39,64 +39,41 @@ SAMPLE_FIXTURE = Path(__file__).resolve().parent.parent / "fixtures" / "sample_e
 class TestThreadsToSourceMarkdown:
     """Tests for threads_to_source_markdown()."""
 
-    SAMPLE_THREADS: list[dict[str, Any]] = [
-        {
-            "title": "示例：某酒店卡史高讨论",
-            "category": "信用卡",
-            "url": "https://uscardforum.com/d/example",
-            "op_summary": "开卡奖励创新高，讨论是否值得冲。",
-            "reply_takeaways": ["注意 5/24", "积分是否冥币看用途"],
-        },
-        {
-            "title": "示例：羊毛线报",
-            "category": "羊毛",
-            "op_summary": "限时活动叠加技巧。",
-            "reply_takeaways": ["已实测", "部分地区 YMMV"],
-        },
-    ]
+    def test_header_present(self, sample_markdown: str):
+        assert "# 美卡论坛（USCardForum）· 本周热点素材" in sample_markdown
 
-    def test_header_present(self):
-        md = threads_to_source_markdown(self.SAMPLE_THREADS)
-        assert "# 美卡论坛（USCardForum）· 本周热点素材" in md
+    def test_notebooklm_instruction_present(self, sample_markdown: str):
+        assert "NotebookLM" in sample_markdown
+        assert "中文" in sample_markdown
 
-    def test_notebooklm_instruction_present(self):
-        md = threads_to_source_markdown(self.SAMPLE_THREADS)
-        assert "NotebookLM" in md
-        assert "中文" in md
-
-    def test_section_count(self):
-        md = threads_to_source_markdown(self.SAMPLE_THREADS)
-        assert "## Story Brief 1" in md
-        assert "## Story Brief 2" in md
+    def test_section_count(self, sample_markdown: str):
+        assert "## Story Brief 1" in sample_markdown
+        assert "## Story Brief 2" in sample_markdown
         # No extra section
-        assert "## Story Brief 3" not in md
+        assert "## Story Brief 3" not in sample_markdown
 
-    def test_key_fields_rendered(self):
-        md = threads_to_source_markdown(self.SAMPLE_THREADS)
-        assert "### Evidence From Source" in md
-        assert "**title**" in md
-        assert "**category**" in md
-        assert "示例：某酒店卡史高讨论" in md
+    def test_key_fields_rendered(self, sample_markdown: str):
+        assert "### Evidence From Source" in sample_markdown
+        assert "**title**" in sample_markdown
+        assert "**category**" in sample_markdown
+        assert "示例：某酒店卡史高讨论" in sample_markdown
 
-    def test_fact_first_story_brief_sections(self):
-        md = threads_to_source_markdown(self.SAMPLE_THREADS)
-        assert "### What Happened" in md
-        assert "### Essential Context" in md
-        assert "### Informative Replies" in md
-        assert "### Caveats / Unknowns" in md
-        assert "### Podcast Angle" in md
-        assert "### Editorial Voice" in md
+    def test_fact_first_story_brief_sections(self, sample_markdown: str):
+        assert "### What Happened" in sample_markdown
+        assert "### Essential Context" in sample_markdown
+        assert "### Informative Replies" in sample_markdown
+        assert "### Caveats / Unknowns" in sample_markdown
+        assert "### Podcast Angle" in sample_markdown
+        assert "### Editorial Voice" in sample_markdown
 
-    def test_category_voice_injected(self):
-        md = threads_to_source_markdown(self.SAMPLE_THREADS)
-        assert "technical but conversational" in md
-        assert "practical, cautious, YMMV-aware" in md
+    def test_category_voice_injected(self, sample_markdown: str):
+        assert "technical but conversational" in sample_markdown
+        assert "practical, cautious, YMMV-aware" in sample_markdown
 
-    def test_list_values_json_encoded(self):
-        md = threads_to_source_markdown(self.SAMPLE_THREADS)
+    def test_list_values_json_encoded(self, sample_markdown: str):
         # reply_takeaways is a list; should be JSON-encoded
-        assert "注意 5/24" in md
-        assert "积分是否冥币看用途" in md
+        assert "注意 5/24" in sample_markdown
+        assert "积分是否冥币看用途" in sample_markdown
 
     def test_empty_list_returns_header_only(self):
         md = threads_to_source_markdown([])
@@ -488,14 +465,6 @@ class TestNotebookLMExport:
         assert path.exists()
         assert nested.is_dir()
 
-    def test_chinese_characters_preserved(self, tmp_path: Path):
-        chinese_body = "积分是否冥币看用途\n5/24 杀全家 史高"
-        path = export_for_notebooklm(chinese_body, export_dir=tmp_path)
-        content = path.read_text(encoding="utf-8")
-        assert "积分是否冥币看用途" in content
-        assert "杀全家" in content
-        assert "史高" in content
-
     def test_returns_absolute_path(self, tmp_path: Path):
         path = export_for_notebooklm(self.BODY, export_dir=tmp_path)
         assert path.is_absolute()
@@ -576,28 +545,6 @@ class TestRunPipelineArgParsing:
 class TestIntegrationSmokeTest:
     """End-to-end: fixture -> markdown export (no network, --skip-briefing)."""
 
-    def test_fixture_to_export(self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
-        """Load sample fixture, generate markdown, export to tmp_path."""
-        monkeypatch.setenv(ENV_FIXTURE, str(SAMPLE_FIXTURE))
-
-        # Step 1: extract via fixture
-        threads = _load_fixture()
-        assert threads is not None and len(threads) > 0
-
-        # Step 2: convert to source markdown
-        md = threads_to_source_markdown(threads)
-        assert "# 美卡论坛" in md
-        assert "## Story Brief 1" in md
-
-        # Step 3: export
-        path = export_for_notebooklm(md, export_dir=tmp_path, filename="smoke.md")
-        assert path.exists()
-
-        content = path.read_text(encoding="utf-8")
-        assert "美卡论坛" in content
-        assert "示例" in content
-        assert "信用卡" in content
-
     def test_full_pipeline_skip_briefing(self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
         """Run run_pipeline.main() with --skip-briefing using the sample fixture."""
         monkeypatch.setenv(ENV_FIXTURE, str(SAMPLE_FIXTURE))
@@ -616,8 +563,10 @@ class TestIntegrationSmokeTest:
         out_file = tmp_path / "integration_test.md"
         assert out_file.exists()
         content = out_file.read_text(encoding="utf-8")
-        assert "美卡论坛" in content
-        assert "Story Brief" in content
+        assert "# 美卡论坛" in content
+        assert "## Story Brief 1" in content
+        assert "示例：某酒店卡史高讨论" in content
+        assert "信用卡" in content
 
     def test_markdown_input_skips_extraction(self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
         """--markdown-input should reuse an existing file without MCP extraction."""

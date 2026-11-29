@@ -112,12 +112,10 @@ def _load_fixture() -> list[dict[str, Any]] | None:
     if not p.is_file():
         raise FileNotFoundError(f"{ENV_FIXTURE}: not a file: {path}")
     data = json.loads(p.read_text(encoding="utf-8"))
-    if isinstance(data, list):
-        return [x for x in data if isinstance(x, dict)]
-    if isinstance(data, dict):
-        if "threads" in data and isinstance(data["threads"], list):
-            return [x for x in data["threads"] if isinstance(x, dict)]
+    if isinstance(data, dict) and not isinstance(data.get("threads"), list):
         return [data]
+    if isinstance(data, (list, dict)):
+        return _unwrap_dict_or_list(data)
     raise ValueError(f"{ENV_FIXTURE}: JSON must be a list of objects or a single object")
 
 
@@ -409,9 +407,7 @@ async def fetch_thread_details_async(
         logger.warning("No topic IDs found in threads; skipping detail fetch")
         return threads
 
-    fixture = _load_fixture()
-    if fixture is not None:
-        # In fixture mode, threads already have whatever data the fixture provides
+    if _load_fixture() is not None:
         logger.info("Fixture mode: skipping MCP detail fetch")
         return threads
 
