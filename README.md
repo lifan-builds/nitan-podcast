@@ -1,5 +1,7 @@
 # Nitan Podcast
 
+> **Archived:** This repository and weekly podcast schedule are archived and no longer actively maintained. Published episodes and the static feed archive remain available for historical reference.
+
 Weekly Chinese podcast generated from hot discussions on USCardForum.
 
 ![Nitan Podcast cover](assets/cover.png)
