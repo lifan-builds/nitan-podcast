@@ -93,3 +93,15 @@ def test_worker_holds_macos_awake_across_entire_job_including_completion() -> No
     assert "\n        if:" not in step
     assert 'RUNNER_TRACKING_ID=""' in step
     assert "/usr/bin/caffeinate -i -s -w \"$PPID\"" in step
+
+
+def test_castforge_migration_leaves_no_local_facades() -> None:
+    for legacy in (
+        "_castforge.py",
+        "briefing_writer.py",
+        "notebooklm_export.py",
+        "notebooklm_audio.py",
+    ):
+        assert not (ROOT / legacy).exists(), f"Legacy facade recreated: {legacy}"
+    pipeline_src = (ROOT / "run_pipeline.py").read_text(encoding="utf-8")
+    assert "from castforge.pipeline import" in pipeline_src
