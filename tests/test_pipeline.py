@@ -32,10 +32,6 @@ from castforge.export import (
 SAMPLE_FIXTURE = Path(__file__).resolve().parent.parent / "fixtures" / "sample_extraction.json"
 
 
-# ---------------------------------------------------------------------------
-# extractor.py -- threads_to_source_markdown
-# ---------------------------------------------------------------------------
-
 class TestThreadsToSourceMarkdown:
     """Tests for threads_to_source_markdown()."""
 
@@ -87,10 +83,6 @@ class TestThreadsToSourceMarkdown:
         assert "Solo" in md
 
 
-# ---------------------------------------------------------------------------
-# extractor.py -- fixture loading
-# ---------------------------------------------------------------------------
-
 class TestFixtureLoading:
     """Tests for _load_fixture via EXTRACTION_FIXTURE_PATH."""
 
@@ -127,10 +119,6 @@ class TestFixtureLoading:
         threads = _load_fixture()
         assert threads == [{"title": "Single"}]
 
-
-# ---------------------------------------------------------------------------
-# extractor.py -- tool_result_to_threads
-# ---------------------------------------------------------------------------
 
 def _make_call_tool_result(
     *,
@@ -205,10 +193,6 @@ class TestToolResultToThreads:
         with pytest.raises(RuntimeError, match="isError=true"):
             tool_result_to_threads(result)
 
-
-# ---------------------------------------------------------------------------
-# extractor.py -- thread detail enrichment
-# ---------------------------------------------------------------------------
 
 class TestExtractTopicId:
 
@@ -325,10 +309,6 @@ class TestEnrichThread:
         assert enriched["views"] == 100
 
 
-# ---------------------------------------------------------------------------
-# extractor.py -- enriched markdown rendering
-# ---------------------------------------------------------------------------
-
 class TestEnrichedMarkdown:
 
     def test_renders_op_content(self):
@@ -358,10 +338,6 @@ class TestEnrichedMarkdown:
         assert "No information-bearing replies" in md
         assert "**title**" in md
 
-
-# ---------------------------------------------------------------------------
-# extractor.py -- thread selection
-# ---------------------------------------------------------------------------
 
 class TestSelectThreads:
 
@@ -396,10 +372,6 @@ class TestSelectThreads:
         assert b_count >= 3  # B gets promoted thanks to cap
         assert len(result) == 7
 
-
-# ---------------------------------------------------------------------------
-# extractor.py -- helper parsers
-# ---------------------------------------------------------------------------
 
 class TestParseHelpers:
 
@@ -436,10 +408,6 @@ class TestParseHelpers:
         assert _resolve_mcp_args(["other-mcp"]) == ["other-mcp"]
 
 
-# ---------------------------------------------------------------------------
-# notebooklm_export.py
-# ---------------------------------------------------------------------------
-
 class TestNotebookLMExport:
     """Tests for export_for_notebooklm()."""
 
@@ -470,10 +438,6 @@ class TestNotebookLMExport:
         assert path.is_absolute()
 
 
-# ---------------------------------------------------------------------------
-# briefing_writer.py
-# ---------------------------------------------------------------------------
-
 class TestBriefingWriter:
     """Tests for briefing_writer module."""
 
@@ -495,10 +459,6 @@ class TestBriefingWriter:
         with pytest.raises(RuntimeError, match="GEMINI_API_KEY"):
             write_briefing_markdown("some text")
 
-
-# ---------------------------------------------------------------------------
-# run_pipeline.py -- argument parsing
-# ---------------------------------------------------------------------------
 
 class TestRunPipelineArgParsing:
     """Tests for CLI argument parsing via castforge.pipeline.build_parser()."""
@@ -537,10 +497,6 @@ class TestRunPipelineArgParsing:
         assert args.dated is True
         assert args.publish_notebooklm is True
 
-
-# ---------------------------------------------------------------------------
-# Integration smoke test
-# ---------------------------------------------------------------------------
 
 class TestIntegrationSmokeTest:
     """End-to-end: fixture -> markdown export (no network, --skip-briefing)."""
@@ -603,7 +559,6 @@ class TestIntegrationSmokeTest:
         ])
         assert rc == 0
 
-        # Find the forum post file
         post_files = list(tmp_path.glob("*forum_post*"))
         assert len(post_files) == 1
         content = post_files[0].read_text(encoding="utf-8")

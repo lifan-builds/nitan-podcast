@@ -53,10 +53,6 @@ def _podcast_config() -> dict[str, str]:
     }
 
 
-# ---------------------------------------------------------------------------
-# XML builders
-# ---------------------------------------------------------------------------
-
 def _itunes(tag: str) -> str:
     """Return Clark-notation tag for the iTunes namespace."""
     return f"{{{ITUNES_NS}}}{tag}"
@@ -127,10 +123,6 @@ def _build_item(
     _sub(item, _itunes("explicit"), "false")
     return item
 
-
-# ---------------------------------------------------------------------------
-# Feed persistence
-# ---------------------------------------------------------------------------
 
 def _load_existing_items(feed_path: Path) -> list[ET.Element]:
     """Parse existing feed.xml and return its <item> elements."""

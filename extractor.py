@@ -194,10 +194,6 @@ def extract_weekly_key_info() -> list[dict[str, Any]]:
     return anyio.run(extract_weekly_key_info_async)
 
 
-# ---------------------------------------------------------------------------
-# Thread detail fetching (replies / comments)
-# ---------------------------------------------------------------------------
-
 def _extract_topic_id(thread: dict[str, Any]) -> int | None:
     """Try to extract topic_id from thread dict (id field or URL)."""
     if "id" in thread:
@@ -384,7 +380,6 @@ def _enrich_thread(thread: dict[str, Any], posts: list[dict[str, Any]]) -> dict[
     if informative_replies:
         enriched["informative_replies"] = informative_replies
 
-    # Reply count
     enriched["reply_count"] = len(posts) - 1
     return enriched
 
@@ -400,7 +395,6 @@ async def fetch_thread_details_async(
     """
     detail_tool = os.environ.get(ENV_DETAIL_TOOL, "").strip() or DEFAULT_DETAIL_TOOL
 
-    # Collect topic IDs
     topics = [(i, _extract_topic_id(t)) for i, t in enumerate(threads)]
     valid_topics = [(i, tid) for i, tid in topics if tid is not None]
     if not valid_topics:

@@ -102,7 +102,6 @@ def validate_item(item: ET.Element, check_live: bool = True, required_live_url: 
         if el is None or not (el.text or "").strip():
             fail(f"Missing or empty <{tag}>")
 
-    # Enclosure
     enc = item.find("enclosure")
     if enc is None:
         fail("Missing <enclosure>")
@@ -132,14 +131,12 @@ def validate_item(item: ET.Element, check_live: bool = True, required_live_url: 
     else:
         ok(f"length = {size:,} bytes")
 
-    # Duration
     dur_el = item.find(f"{{{ITUNES_NS}}}duration")
     if dur_el is not None and dur_el.text:
         ok(f"duration = {dur_el.text}")
     else:
         warn("Missing <itunes:duration>")
 
-    # Live URL check
     if check_live and url:
         print(f"\n[Live check: {url}]")
         live_required = not required_live_url or url == required_live_url

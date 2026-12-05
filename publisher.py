@@ -24,10 +24,6 @@ PODCAST_LANGUAGE = "zh"
 PODCAST_CATEGORY = "Technology"
 
 
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
-
 def current_week_label() -> str:
     """Return e.g. '2026年第13周' or a custom label if EPISODE_LABEL is set."""
     if custom := os.environ.get("EPISODE_LABEL"):
@@ -61,10 +57,6 @@ def _extract_threads(markdown: str) -> list[dict[str, str]]:
         threads.append(current)
     return threads
 
-
-# ---------------------------------------------------------------------------
-# Episode metadata
-# ---------------------------------------------------------------------------
 
 def _format_description(threads: list[dict[str, str]], label: str) -> str:
     """Build a rich show-note description from thread metadata."""
@@ -146,10 +138,6 @@ def episode_metadata(
     }
 
 
-# ---------------------------------------------------------------------------
-# Weekly episode reply (posted as reply in the announcement thread)
-# ---------------------------------------------------------------------------
-
 def episode_reply_markdown(
     metadata: dict[str, str],
     *,
@@ -205,10 +193,6 @@ def episode_reply_markdown(
     lines.append("")
     return "\n".join(lines)
 
-
-# ---------------------------------------------------------------------------
-# File writer
-# ---------------------------------------------------------------------------
 
 def write_forum_post(
     markdown_export_path: Path,

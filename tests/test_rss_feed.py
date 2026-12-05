@@ -22,10 +22,6 @@ from rss_feed import (
 )
 
 
-# ---------------------------------------------------------------------------
-# publisher.episode_guid
-# ---------------------------------------------------------------------------
-
 class TestEpisodeGuid:
 
     def test_standard_week_label(self):
@@ -37,10 +33,6 @@ class TestEpisodeGuid:
     def test_fallback_for_unexpected_format(self):
         assert episode_guid("custom-label") == "nitan-podcast-custom-label"
 
-
-# ---------------------------------------------------------------------------
-# _build_channel
-# ---------------------------------------------------------------------------
 
 class TestBuildChannel:
 
@@ -86,10 +78,6 @@ class TestBuildChannel:
         assert cat.get("text") == config["category"]
         assert cat.text is None
 
-
-# ---------------------------------------------------------------------------
-# _build_item
-# ---------------------------------------------------------------------------
 
 class TestBuildItem:
 
@@ -137,10 +125,6 @@ class TestBuildItem:
         assert "GMT" in pub
 
 
-# ---------------------------------------------------------------------------
-# Feed persistence
-# ---------------------------------------------------------------------------
-
 class TestFeedPersistence:
 
     def test_load_nonexistent_returns_empty(self, tmp_path: Path):
@@ -167,10 +151,6 @@ class TestFeedPersistence:
         assert len(items) == 1
         assert items[0].find("guid").text == "guid-1"
 
-
-# ---------------------------------------------------------------------------
-# generate_rss_feed (integration)
-# ---------------------------------------------------------------------------
 
 class TestGenerateRssFeed:
 
@@ -255,10 +235,6 @@ class TestGenerateRssFeed:
         first_guid = items[0].find("guid").text
         assert not first_guid.startswith("nitan-podcast-2025")
 
-
-# ---------------------------------------------------------------------------
-# scripts.validate_feed
-# ---------------------------------------------------------------------------
 
 class TestValidateFeed:
 

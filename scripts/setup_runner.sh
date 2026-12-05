@@ -26,14 +26,12 @@ else
   fail "Python 3.10+ not found"
 fi
 
-# venv
 if [ -x "$ROOT/.venv/bin/python" ]; then
   ok "venv: $ROOT/.venv/bin/python"
 else
   fail "venv not found at $ROOT/.venv — run: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt -r requirements-integrations.txt"
 fi
 
-# Node
 if command -v node &>/dev/null; then
   ok "Node: $(node --version)"
 else
@@ -60,7 +58,6 @@ else
   fail "gh CLI not found — install: brew install gh"
 fi
 
-# .env
 if [ -f "$ROOT/.env" ]; then
   ok ".env file exists"
   for var in MCP_SERVER_COMMAND MCP_EXTRACT_TOOL NOTEBOOKLM_NOTEBOOK_ID; do

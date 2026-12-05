@@ -15,10 +15,6 @@ from publisher import (
 )
 
 
-# ---------------------------------------------------------------------------
-# _extract_threads (regex parsing from markdown)
-# ---------------------------------------------------------------------------
-
 class TestExtractThreads:
 
     def test_extracts_from_source_markdown(self, sample_markdown: str):
@@ -47,10 +43,6 @@ class TestExtractThreads:
         assert len(threads) == 1
         assert threads[0]["title"] == "Test Title"
 
-
-# ---------------------------------------------------------------------------
-# episode_metadata
-# ---------------------------------------------------------------------------
 
 class TestEpisodeMetadata:
 
@@ -85,10 +77,6 @@ class TestEpisodeMetadata:
         meta = episode_metadata("garbage markdown", threads=threads)
         assert "Direct Thread" in meta["description"]
 
-
-# ---------------------------------------------------------------------------
-# episode_reply_markdown
-# ---------------------------------------------------------------------------
 
 class TestEpisodeReplyMarkdown:
 
@@ -133,10 +121,6 @@ class TestEpisodeReplyMarkdown:
         assert "Spotify" in post
         assert "其他平台" in post
 
-
-# ---------------------------------------------------------------------------
-# File writer
-# ---------------------------------------------------------------------------
 
 class TestWriteForumPost:
 
